@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The list of the latest events on the home screen: as many rows as fit
+     the current size, the rest scrolls. Resizable in both directions.
+     updatePeriodMillis refreshes the header and rebinds the list twice an
+     hour; the real refresh happens the moment a new event is recorded
+     (WidgetProvider.notifyData). targetCellWidth/Height, previewLayout and
+     description are Android 12+ hints, older launchers ignore them. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="180dp"
+    android:minResizeWidth="180dp"
+    android:minResizeHeight="110dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="3"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/widget_aum"
+    android:previewLayout="@layout/widget_aum"
+    android:description="@string/widget_desc" />

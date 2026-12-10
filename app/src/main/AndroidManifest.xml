@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Needed to enumerate all installed packages for the baseline snapshot and
+         for detecting changes that happened while the device was off. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <!-- Usage access (special permission granted via ACTION_USAGE_ACCESS_SETTINGS):
+         lets us read UsageStats/UsageEvents to refine the timestamps of events
+         missed while the process was dead. -->
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+    <!-- Shows the system dialog "Allow app to ignore battery optimizations?"
+         so background tracking is not interrupted by OEM battery savers. -->
+    <uses-permission
+        android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- Keeps the CPU awake for a bounded time while a broadcast-triggered
+         event is being written to the database. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Exact alarms of the watchdog; without the grant (Android 14+ default)
+         it falls back to inexact while-idle alarms automatically. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- Constant background monitoring via a foreground service. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <application
+        android:name=".App"
+        android:label="@string/app_short_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:theme="@style/AppTheme"
+        android:allowBackup="true"
+        android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="@string/menu_settings" />
+
+        <!-- System broadcasts about package lifecycle. These are protected broadcasts,
+             only the system can send them. Delivered even when the process was dead;
+             while MonitorService is running, its runtime receiver gets them instantly. -->
+        <receiver
+            android:name=".PackageEventReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.PACKAGE_ADDED" />
+                <action android:name="android.intent.action.PACKAGE_REMOVED" />
+                <action android:name="android.intent.action.PACKAGE_FULLY_REMOVED" />
+                <action android:name="android.intent.action.PACKAGE_REPLACED" />
+                <data android:scheme="package" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Re-check the installed set after a reboot / after our own app was updated,
+             to record changes that were broadcast while the process was dead. -->
+        <receiver
+            android:name=".SystemStateReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Self-rearming watchdog alarm: restarts the monitoring service if
+             the ROM killed it and reconciles events the receivers missed.
+             Fired by an explicit PendingIntent — no intent-filter needed. -->
+        <receiver
+            android:name=".WatchdogReceiver"
+            android:exported="false" />
+
+        <!-- Periodic reconciliation: catches changes missed while the process
+             was dead or OEM battery management deferred the broadcasts. -->
+        <service
+            android:name=".ReconcileJob"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false" />
+
+        <!-- Constant background monitoring: keeps the process alive so package
+             broadcasts arrive instantly. dataSync — Android 10-13,
+             specialUse — Android 14+ (no Android 15 time limit).
+             stopWithTask=false: the service survives swiping the app away. -->
+        <service
+            android:name=".MonitorService"
+            android:exported="false"
+            android:stopWithTask="false"
+            android:foregroundServiceType="dataSync|specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Constant monitoring of app installs, updates and removals" />
+        </service>
+
+        <!-- Home-screen widget: the latest events, fed by WidgetService.
+             Refreshed the moment a new event is recorded; resizable in
+             both directions (see res/xml/widget_info.xml). -->
+        <receiver
+            android:name=".WidgetProvider"
+            android:exported="false"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+
+        <!-- ListView data source of the widget; BIND_REMOTEVIEWS so only
+             the system can bind to it. -->
+        <service
+            android:name=".WidgetService"
+            android:permission="android.permission.BIND_REMOTEVIEWS"
+            android:exported="false" />
+
+    </application>
+
+</manifest>

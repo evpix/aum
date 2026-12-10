@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Android Update Monitor</string>
+    <string name="app_short_name">AUM</string>
+    <string name="app_version">1.0.0</string>
+
+    <string name="type_installed">Installed</string>
+    <string name="type_updated">Updated</string>
+    <string name="type_removed">Removed</string>
+
+    <string name="notif_title_installed">Installed: %1$s</string>
+    <string name="notif_title_updated">Updated: %1$s</string>
+    <string name="notif_title_removed">Removed: %1$s</string>
+    <string name="notif_text_installed">Version %1$s</string>
+    <string name="notif_text_updated">%1$s → %2$s</string>
+    <string name="notif_text_removed">Last version: %1$s</string>
+
+    <string name="channel_name">App change events</string>
+    <string name="channel_desc">Notifications about app installs, updates and removals</string>
+    <string name="channel_monitor_name">Background monitoring</string>
+    <string name="channel_monitor_desc">Silent minimal-importance service notification (required by Android for a foreground service); never shown in the status bar</string>
+    <string name="notif_monitor_title">App monitoring is on</string>
+    <string name="notif_monitor_text">Watching for app installs, updates and removals in the background</string>
+
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="version_prefix">Version %1$s</string>
+    <string name="last_version">Last version: %1$s</string>
+
+    <string name="empty_title">No events yet</string>
+    <string name="empty_text">Android Update Monitor watches for app and game installs, updates and removals on this device. New events appear in this list automatically — the newest on top.</string>
+
+    <string name="menu_filter">Filter</string>
+    <string name="filter_all">All events</string>
+    <string name="filter_installed">Installs only</string>
+    <string name="filter_updated">Updates only</string>
+    <string name="filter_removed">Removals only</string>
+    <string name="menu_export">Export to CSV</string>
+    <string name="menu_clear">Clear history</string>
+    <string name="menu_about">About</string>
+
+    <string name="clear_title">Clear history?</string>
+    <string name="clear_message">All recorded events will be deleted. This cannot be undone.</string>
+    <string name="clear_ok">Clear</string>
+
+    <string name="export_done">Exported</string>
+    <string name="export_saved_to">Saved: %1$s</string>
+    <string name="export_dir_downloads">Downloads</string>
+    <string name="export_failed">Export failed</string>
+    <string name="app_info_unavailable">App is not installed</string>
+
+    <!-- Usage access request dialog (shown on every app start until granted) -->
+    <string name="usage_dialog_title">Access to usage data</string>
+    <string name="usage_dialog_message">The monitor needs \"Usage access\" (Данные об использовании) to read usage data and record app installs, updates and removals — including changes that happened while the device was off or the app was closed.\n\nIn the system screen that opens, find \"Android Update Monitor\" in the list and allow access to usage data.</string>
+    <string name="usage_dialog_grant">Grant access</string>
+    <string name="usage_dialog_later">Later</string>
+
+    <!-- Settings screen -->
+    <string name="menu_settings">Settings</string>
+    <string name="sec_permissions">Permissions</string>
+    <string name="perm_usage">Usage data access</string>
+    <string name="perm_usage_on">Granted</string>
+    <string name="perm_usage_off">Not granted — tap to open the system screen</string>
+    <string name="perm_notif">Notifications</string>
+    <string name="perm_notif_on">Allowed</string>
+    <string name="perm_notif_off">Not allowed — events are only saved to the list</string>
+    <string name="perm_battery">Battery optimization</string>
+    <string name="perm_battery_on">Disabled for this app — background tracking runs non-stop</string>
+    <string name="perm_battery_off">Active — the system may interrupt background tracking</string>
+    <string name="sec_notifs">Event notifications</string>
+    <string name="toggle_installed">Install notifications</string>
+    <string name="toggle_updated">Update notifications</string>
+    <string name="toggle_removed">Removal notifications</string>
+    <string name="sec_monitoring">Monitoring</string>
+    <string name="interval_title">Background check interval</string>
+    <string name="interval_15">Every 15 minutes</string>
+    <string name="interval_30">Every 30 minutes</string>
+    <string name="interval_60">Every hour</string>
+    <string name="settings_hint">Installs, updates and removals are caught in real time by system broadcasts; a light poll (every few seconds while the list is open, every 30 seconds in the background) catches changes even when the ROM defers broadcasts, and the watchdog alarm restarts tracking after force-stops. All data stays on this device.</string>
+
+    <string name="sec_diag">Diagnostics</string>
+    <string name="diag_service">Monitoring service</string>
+    <string name="diag_service_on">running</string>
+    <string name="diag_service_off">not running</string>
+    <string name="diag_receiver">Broadcast receiver</string>
+    <string name="diag_receiver_on">registered (%1$s)</string>
+    <string name="diag_receiver_off">not registered</string>
+    <string name="diag_poll">Last check</string>
+    <string name="diag_never">not yet</string>
+    <string name="diag_broadcast">Last broadcast</string>
+    <string name="diag_broadcast_never">not received yet</string>
+    <string name="diag_android">Android</string>
+    <string name="diag_error">Last error</string>
+    <string name="diag_none">none</string>
+
+    <string name="banner_battery_title">Background tracking may be interrupted</string>
+    <string name="banner_battery_text">Battery optimization is active — aggressive ROMs (MIUI, EMUI…) may stop the monitor and defer its notifications. Tap to disable battery optimization for this app.</string>
+    <string name="banner_notif_title">Notifications are off</string>
+    <string name="banner_notif_text">Events are still recorded, but without the notification permission no alerts about installs, updates and removals are shown. Tap to open the notification settings.</string>
+
+    <string name="about_text">Android Update Monitor %1$s\n\nRecords every install, update and removal of apps and games on this device — the full history is rebuilt from the system package data on the first launch.\n\nEvents are captured in real time through the system package broadcasts (PACKAGE_ADDED / PACKAGE_REPLACED / PACKAGE_REMOVED), delivered both to the manifest receiver and to the runtime receiver of the always-on foreground service, with a periodic background check and a comparison after each reboot as a fallback. Updates are recorded by comparing the current version with the previous one from the snapshot and shown as \"old → new\". With \"Usage access\" granted, the usage data is also read to recover events that were missed while the process was dead.\n\nThe list is sorted newest first.\n\nLong-press an event to open the system App Info page.</string>
+
+    <!-- Home-screen widget -->
+    <string name="widget_name">AUM — recent events</string>
+    <string name="widget_desc">Latest app installs, updates and removals</string>
+
+    <!-- Install source ("Installed from …") -->
+    <string name="installer_from">Installed from %1$s</string>
+    <string name="installer_unknown">unknown</string>
+    <string name="src_google_play">Google Play</string>
+    <string name="src_apk">APK file</string>
+    <string name="src_adb">ADB (USB)</string>
+    <string name="src_amazon">Amazon Appstore</string>
+    <string name="src_appgallery">AppGallery</string>
+    <string name="src_galaxy_store">Galaxy Store</string>
+    <string name="src_getapps">GetApps (Xiaomi)</string>
+
+    <plurals name="event_count">
+        <item quantity="one">%1$d event</item>
+        <item quantity="other">%1$d events</item>
+    </plurals>
+</resources>

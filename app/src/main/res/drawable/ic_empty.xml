@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon composition (ic_launcher = ic_launcher_bg +
+     ic_launcher_fg), rounded like launchers mask adaptive icons. Shown in
+     the empty state of the event list. No android:tint on the ImageView —
+     the gradient must stay visible. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- same gradient as @drawable/ic_launcher_bg, with icon-rounded corners -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#1E3A8A"
+                android:endColor="#3B82F6"
+                android:angle="315" />
+            <corners android:radius="18dp" />
+        </shape>
+    </item>
+    <!-- the launcher foreground glyph -->
+    <item android:drawable="@drawable/ic_launcher_fg" />
+</layer-list>

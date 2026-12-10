@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ru.evpix.aum'
+    compileSdk 37
+
+    defaultConfig {
+        applicationId "ru.evpix.aum"
+        minSdk 26
+        targetSdk 37
+        versionCode 10
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('../keystore/file.jks')
+            storePassword '...'
+            keyAlias '...'
+            keyPassword '...'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

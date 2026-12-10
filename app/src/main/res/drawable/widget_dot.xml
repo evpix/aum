@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- White oval tinted per event type at runtime (RemoteViews.setInt on the
+     ImageView with setColorFilter — View.setBackgroundColor would replace
+     the shape with a plain ColorDrawable). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#FFFFFFFF" />
+    <size android:width="7dp" android:height="7dp" />
+</shape>

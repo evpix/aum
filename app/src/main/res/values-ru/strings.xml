@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Android Update Monitor</string>
+    <string name="app_short_name">AUM</string>
+    <string name="app_version">1.0.0</string>
+
+    <string name="type_installed">Установлено</string>
+    <string name="type_updated">Обновлено</string>
+    <string name="type_removed">Удалено</string>
+
+    <string name="notif_title_installed">Установлено: %1$s</string>
+    <string name="notif_title_updated">Обновлено: %1$s</string>
+    <string name="notif_title_removed">Удалено: %1$s</string>
+    <string name="notif_text_installed">Версия %1$s</string>
+    <string name="notif_text_updated">%1$s → %2$s</string>
+    <string name="notif_text_removed">Последняя версия: %1$s</string>
+
+    <string name="channel_name">Изменения приложений</string>
+    <string name="channel_desc">Уведомления об установке, обновлении и удалении приложений</string>
+    <string name="channel_monitor_name">Фоновое отслеживание</string>
+    <string name="channel_monitor_desc">Тихое служебное уведомление минимальной важности (Android требует его от фоновой службы); в статус-баре не отображается</string>
+    <string name="notif_monitor_title">Мониторинг приложений активен</string>
+    <string name="notif_monitor_text">В фоне отслеживаются установки, обновления и удаления приложений</string>
+
+    <string name="today">Сегодня</string>
+    <string name="yesterday">Вчера</string>
+    <string name="version_prefix">Версия %1$s</string>
+    <string name="last_version">Последняя версия: %1$s</string>
+
+    <string name="empty_title">Пока нет событий</string>
+    <string name="empty_text">Android Update Monitor следит за установкой, обновлением и удалением приложений и игр на этом устройстве. Новые события появляются в этом списке автоматически — самые свежие сверху.</string>
+
+    <string name="menu_filter">Фильтр</string>
+    <string name="filter_all">Все события</string>
+    <string name="filter_installed">Только установки</string>
+    <string name="filter_updated">Только обновления</string>
+    <string name="filter_removed">Только удаления</string>
+    <string name="menu_export">Экспорт в CSV</string>
+    <string name="menu_clear">Очистить историю</string>
+    <string name="menu_about">О приложении</string>
+
+    <string name="clear_title">Очистить историю?</string>
+    <string name="clear_message">Все записанные события будут удалены без возможности восстановления.</string>
+    <string name="clear_ok">Очистить</string>
+
+    <string name="export_done">Экспортировано</string>
+    <string name="export_saved_to">Сохранено: %1$s</string>
+    <string name="export_dir_downloads">Загрузки</string>
+    <string name="export_failed">Не удалось экспортировать</string>
+    <string name="app_info_unavailable">Приложение не установлено</string>
+
+    <!-- Диалог запроса доступа к данным об использовании (появляется при каждом запуске, пока не выдан) -->
+    <string name="usage_dialog_title">Доступ к данным об использовании</string>
+    <string name="usage_dialog_message">Монитору нужен «Доступ к данным об использовании», чтобы читать эти данные и фиксировать установки, обновления и удаления приложений — в том числе изменения, произошедшие, пока устройство было выключено или приложение было закрыто.\n\nВ открывшемся системном окне найдите в списке «Android Update Monitor» и разрешите доступ к данным об использовании.</string>
+    <string name="usage_dialog_grant">Предоставить доступ</string>
+    <string name="usage_dialog_later">Позже</string>
+
+    <!-- Экран настроек -->
+    <string name="menu_settings">Настройки</string>
+    <string name="sec_permissions">Разрешения</string>
+    <string name="perm_usage">Доступ к данным об использовании</string>
+    <string name="perm_usage_on">Предоставлено</string>
+    <string name="perm_usage_off">Не предоставлено — нажмите, чтобы открыть системное окно</string>
+    <string name="perm_notif">Уведомления</string>
+    <string name="perm_notif_on">Разрешены</string>
+    <string name="perm_notif_off">Не разрешены — события сохраняются только в список</string>
+    <string name="perm_battery">Оптимизация батареи</string>
+    <string name="perm_battery_on">Отключена для приложения — фоновое отслеживание не прерывается</string>
+    <string name="perm_battery_off">Активна — система может прерывать фоновое отслеживание</string>
+    <string name="sec_notifs">Уведомления о событиях</string>
+    <string name="toggle_installed">Уведомления об установках</string>
+    <string name="toggle_updated">Уведомления об обновлениях</string>
+    <string name="toggle_removed">Уведомления об удалениях</string>
+    <string name="sec_monitoring">Мониторинг</string>
+    <string name="interval_title">Интервал фоновой проверки</string>
+    <string name="interval_15">Каждые 15 минут</string>
+    <string name="interval_30">Каждые 30 минут</string>
+    <string name="interval_60">Каждый час</string>
+    <string name="settings_hint">Установки, обновления и удаления фиксируются системными рассылками в реальном времени; лёгкий опрос (каждые несколько секунд при открытом списке, каждые 30 секунд в фоне) ловит изменения, даже когда прошивка задерживает рассылки, а будильник-сторож перезапускает отслеживание после принудительных остановок. Все данные остаются на этом устройстве.</string>
+
+    <string name="sec_diag">Диагностика</string>
+    <string name="diag_service">Служба мониторинга</string>
+    <string name="diag_service_on">работает</string>
+    <string name="diag_service_off">не запущена</string>
+    <string name="diag_receiver">Приёмник рассылок</string>
+    <string name="diag_receiver_on">зарегистрирован (%1$s)</string>
+    <string name="diag_receiver_off">не зарегистрирован</string>
+    <string name="diag_poll">Последняя проверка</string>
+    <string name="diag_never">ещё не было</string>
+    <string name="diag_broadcast">Последняя рассылка</string>
+    <string name="diag_broadcast_never">ещё не поступала</string>
+    <string name="diag_android">Android</string>
+    <string name="diag_error">Последняя ошибка</string>
+    <string name="diag_none">нет</string>
+
+    <string name="banner_battery_title">Фоновое отслеживание может прерываться</string>
+    <string name="banner_battery_text">Включена оптимизация батареи — агрессивные прошивки (MIUI, EMUI…) могут останавливать монитор и задерживать его уведомления. Нажмите, чтобы отключить оптимизацию батареи для этого приложения.</string>
+    <string name="banner_notif_title">Уведомления отключены</string>
+    <string name="banner_notif_text">События продолжают записываться в список, но без разрешения на уведомления оповещения об установках, обновлениях и удалениях не показываются. Нажмите, чтобы открыть настройки уведомлений.</string>
+
+    <string name="about_text">Android Update Monitor %1$s\n\nЗаписывает каждое событие установки, обновления и удаления приложений и игр на этом устройстве — при первом запуске полная история восстанавливается из системных данных о пакетах.\n\nСобытия фиксируются в реальном времени через системные широковещательные рассылки (PACKAGE_ADDED / PACKAGE_REPLACED / PACKAGE_REMOVED), которые доставляются и манифестному приёмнику, и собственному приёмнику постоянного фонового сервиса; периодическая фоновая проверка и сверка после перезагрузки работают как запасной вариант. Обновления записываются сравнением текущей версии с предыдущей из снимка и показываются как «старая → новая». При предоставленном «Доступе к данным об использовании» дополнительно читаются данные об использовании — по ним восстанавливаются события, пропущенные, пока процесс был мёртв.\n\nСписок отсортирован от новых к старым.\n\nДолгое нажатие на событие открывает системную карточку приложения.</string>
+
+    <!-- Виджет на домашний экран -->
+    <string name="widget_name">AUM — последние события</string>
+    <string name="widget_desc">Свежие установки, обновления и удаления приложений</string>
+
+    <!-- Источник установки («Установлено из …») -->
+    <string name="installer_from">Установлено из %1$s</string>
+    <string name="installer_unknown">неизвестно</string>
+    <string name="src_google_play">Google Play</string>
+    <string name="src_apk">файла APK</string>
+    <string name="src_adb">ADB (USB)</string>
+    <string name="src_amazon">Amazon Appstore</string>
+    <string name="src_appgallery">AppGallery</string>
+    <string name="src_galaxy_store">Galaxy Store</string>
+    <string name="src_getapps">GetApps (Xiaomi)</string>
+
+    <plurals name="event_count">
+        <item quantity="one">%1$d событие</item>
+        <item quantity="few">%1$d события</item>
+        <item quantity="many">%1$d событий</item>
+        <item quantity="other">%1$d события</item>
+    </plurals>
+</resources>
