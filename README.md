@@ -9,6 +9,10 @@ AUM ведёт журнал всех изменений приложений н�
 Приложение не показывает рекламу и не собирает никаких данных: всё
 хранится только на устройстве.
 
+## Скриншоты
+
+<p align="center"> <img src="screenshots/01.png" width="19%" alt="01"/> <img src="screenshots/02.png" width="19%" alt="02"/> <img src="screenshots/03.png" width="19%" alt="03"/> <img src="screenshots/04.png" width="19%" alt="04"/> <img src="screenshots/05.png" width="19%" alt="05"/> <img src="screenshots/06.png" width="19%" alt="06"/> </p>
+
 ## Что фиксируется
 
 Каждое событие попадает в историю с полной информацией о нём.
