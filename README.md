@@ -11,7 +11,7 @@ AUM ведёт журнал всех изменений приложений н�
 
 ## Скриншоты
 
-<p align="center"> <img src="screenshots/01.png" width="19%" alt="01"/> <img src="screenshots/02.png" width="19%" alt="02"/> <img src="screenshots/03.png" width="19%" alt="03"/> <img src="screenshots/04.png" width="19%" alt="04"/> <img src="screenshots/05.png" width="19%" alt="05"/> <img src="screenshots/06.png" width="19%" alt="06"/> </p>
+<p align="center"> <img src="screenshots/1.jpg" width="19%" alt="1"/> <img src="screenshots/2.jpg" width="19%" alt="2"/> <img src="screenshots/3.jpg" width="19%" alt="3"/> <img src="screenshots/4.jpg" width="19%" alt="4"/> <img src="screenshots/5.jpg" width="19%" alt="5"/> <img src="screenshots/6.jpg" width="19%" alt="6"/> </p>
 
 ## Что фиксируется
 
